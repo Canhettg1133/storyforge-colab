@@ -1,4 +1,18 @@
-# Máy AI cá nhân StoryForge · Q/IQ và nhiều yêu cầu văn bản
+# Máy AI cá nhân StoryForge · 3 phiên bản Colab (Viết truyện · Chat tự do · Gemma 4 12B MTP)
+
+## Cập nhật mới nhất: 3 phiên bản Colab, hủy thật yêu cầu AI và bảng giám sát trực tiếp
+
+Repo công khai nay cung cấp **3 phiên bản notebook** dùng chung 1 nguồn mã lõi đã xác minh SHA-256 trong `manifest.multiuser.json`:
+
+| Phiên bản | File notebook | Cấu hình mặc định |
+| --- | --- | --- |
+| **1. Viết truyện (mặc định)** | `StoryForge-Personal-AI.ipynb` | Gemma 4 E4B `Q8_K_P` · **3 slot** · `128000 / 64000` · sampling mặc định E4B |
+| **2. Chat tự do (1 luồng)** | `StoryForge-Personal-AI-Chat.ipynb` | Gemma 4 E4B `Q8_K_P` · **1 slot** · `128000 / 64000` · tập trung GPU cho 1 phiên chat |
+| **3. Gemma 4 12B + MTP (1 luồng)** | `StoryForge-Personal-AI-12B-MTP.ipynb` | [HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced](https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/tree/ae8045ac2bd216293ca49a3065da2c942dde4b68) `Q4_K_M` (7.38 GB) + MTP draft `mtp-gemma-4-12B-it.gguf` (253.7 MB, `--spec-type draft-mtp`) · **1 slot** · `65536 / 32768` · KV cache `q8_0` trên GPU · 5 ô chỉnh sampling (`temp=0.6`, `top_k=64`, `top_p=0.9`, `min_p=0.05`, `repeat_penalty=1.1`) |
+
+- **Hủy thật yêu cầu AI từ StoryForge:** thêm endpoint xác thực `POST /v1/requests/{request_id}/cancel` (idempotent, có early-cancel tombstone) và hạ `--sse-ping-interval` xuống `3` giây để giải phóng slot GPU ngay lập tức khi bấm Dừng hoặc đóng tab.
+- **Giữ Colab ở trạng thái Đang thực thi:** sau khi khởi động xong, ô notebook chạy vòng giám sát trực tiếp nhẹ (~0% CPU) cập nhật tại chỗ trên đúng 1 thẻ trạng thái HTML; bấm **⏹** chỉ thoát bảng giám sát, giữ nguyên model/gateway/tunnel chạy nền.
+- **Kiểm thử tự động:** đã vượt qua **172 kiểm thử Python** (gồm cài đặt 12B+MTP, KV cache GPU/CPU, khôi phục cấu hình trước, hủy thật SSE và vòng giám sát) cùng toàn bộ suite kiểm thử Web & Cloudflare Worker.
 
 ## Cập nhật 08/11/2026: xử lý tải file bị kẹt hoặc lỗi HTTP
 
