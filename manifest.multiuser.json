@@ -13,7 +13,7 @@
   },
   "settings.py": {
     "source": "settings.py",
-    "sha256": "a33777964dfdd72b9253b22c38e6ffc5dbda6e6edc0a97b90c95625f7a566cf4"
+    "sha256": "bb15f497ad1356285564e32a80fe82634cf7f1f5ebc7b572628f7d5bcc55b998"
   },
   "linked_connection.py": {
     "source": "linked_connection.py",
@@ -29,7 +29,7 @@
   },
   "start_colab.py": {
     "source": "start_colab.py",
-    "sha256": "264cc7b9eae7a3b973f2d6cb2247f8f28b63969679c75cce1f1ba406a4cc0d72"
+    "sha256": "e22d29731624e064e830957f21cc5075dafea897bb0dd0c2766ce326fcd2de14"
   },
   "requirements.txt": {
     "source": "requirements.multiuser.txt",
